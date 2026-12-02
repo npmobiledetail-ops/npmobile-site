@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're All Set | NP Mobile Detail</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#002d69">
+    <link rel="icon" type="image/webp" href="/images/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2283363535459414');
+    fbq('track', 'PageView');
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" aria-label="NP Mobile Detail home"><img src="/images/logo.webp" alt="NP Mobile Detail logo" width="56" height="56"></a>
+            <div class="header-cta"><a class="header-phone" href="tel:+19046647220">(904) 664-7220</a></div>
+        </div>
+    </header>
+
+    <main class="container container-sm text-center" style="padding-top:2.5rem;padding-bottom:3rem;">
+        <div style="width:80px;height:80px;margin:0 auto 1.5rem;background:#dd9023;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;">✓</div>
+        <h1>You're All Set! 🎉</h1>
+        <p class="muted" style="font-size:17px;">Thank you for choosing NP Mobile Detail. Your appointment is confirmed.</p>
+
+        <div class="note-box" style="text-align:left;">
+            <strong style="color:#dd9023;">📋 Important reminder:</strong> Please remove all personal items before your appointment. Extra charges may apply for sand, pet hair, or heavy dirt due to added labor, but we'll always ask for your approval first.
+        </div>
+
+        <h2 style="margin-top:1rem;">What Happens Next?</h2>
+        <div class="grid-2" style="text-align:left;margin-top:1.5rem;">
+            <div class="card"><h3>📱 Check your text and email</h3><p>You'll get a confirmation with all the details of your appointment.</p></div>
+            <div class="card"><h3>⏰ Reminder the day before</h3><p>We'll text you a reminder so you don't have to remember a thing.</p></div>
+            <div class="card"><h3>🚗 We come to you</h3><p>We arrive at your address at the scheduled time with everything we need.</p></div>
+            <div class="card"><h3>✨ Pay after</h3><p>Enjoy the results and pay once the job is done.</p></div>
+        </div>
+
+        <p class="muted" style="margin-top:2rem;">Questions or need to reschedule? Call or text <a href="tel:+19046647220">(904) 664-7220</a></p>
+        <p><a class="btn btn-primary" href="/">Back to Home</a></p>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-name">NP Mobile Detail</p>
+        <p class="legal-links"><a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
+    </footer>
+
+    <script src="/js/services.js"></script>
+    <script>
+    (function () {
+        var data = npGetQuiz();
+        if (typeof fbq !== 'undefined') {
+            fbq('track', 'Schedule', data
+                ? { content_name: data.serviceName, content_category: data.category, value: Number(data.price) || 0, currency: 'USD' }
+                : {});
+        }
+        try { localStorage.removeItem('npMobileQuiz'); } catch (e) {}
+    })();
+    </script>
+</body>
+</html>

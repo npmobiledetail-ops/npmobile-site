@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Appointment Time | NP Mobile Detail</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#002d69">
+    <link rel="icon" type="image/webp" href="/images/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2283363535459414');
+    fbq('track', 'PageView');
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" aria-label="NP Mobile Detail home"><img src="/images/logo.webp" alt="NP Mobile Detail logo" width="56" height="56"></a>
+            <div class="header-cta"><a class="header-phone" href="tel:+19046647220">(904) 664-7220</a></div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top:2rem;padding-bottom:3rem;">
+        <div class="text-center" style="margin-bottom:1.5rem;">
+            <p class="step-label">Final Step</p>
+            <h1 style="font-size:clamp(26px,4vw,38px);">Choose Your Appointment Time</h1>
+            <p class="muted" id="bookingSubtitle">Select a convenient time for your detail</p>
+        </div>
+
+        <div class="note-box">
+            <strong style="color:#dd9023;">📋 Please note:</strong> To ensure top-quality and efficient service, please remove all personal items before your appointment. Extra charges may apply for sand, pet hair, or heavy dirt due to added labor, but don't worry, we'll always ask for your approval first. Thanks for your support and trust!
+        </div>
+
+        <div class="calendar-container" id="calendar"></div>
+
+        <p class="text-center" style="margin-top:1rem;"><a class="small-link" href="/pricing">&larr; Back to service details</a></p>
+        <p class="text-center muted" style="font-size:14px;">Prefer to book by text? Message us at <a href="sms:+19046647220">(904) 664-7220</a>.</p>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-name">NP Mobile Detail</p>
+        <p><a href="tel:+19046647220">(904) 664-7220</a> · <a href="mailto:npmobiledetail@gmail.com">npmobiledetail@gmail.com</a></p>
+        <p class="legal-links"><a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
+    </footer>
+
+    <script src="/js/services.js"></script>
+    <script>
+    (function () {
+        var data = npGetQuiz();
+        if (!data) { window.location.href = '/'; return; }
+
+        document.getElementById('bookingSubtitle').textContent = 'Book your ' + data.serviceName + ' for $' + data.price;
+
+        var params = new URLSearchParams();
+        params.set('vehicle_type', data.vehicleSize || '');
+        params.set('price', data.price || '');
+        params.set('service_name', data.serviceName || '');
+        params.set('booking_source', 'website');
+        params.set('utm_source', 'website');
+        try {
+            var utm = JSON.parse(localStorage.getItem('npMobileUTM') || 'null');
+            if (utm) {
+                if (utm.utm_source) params.set('utm_source', utm.utm_source);
+                if (utm.utm_medium) params.set('utm_medium', utm.utm_medium);
+                if (utm.utm_campaign) params.set('utm_campaign', utm.utm_campaign);
+            }
+        } catch (e) {}
+
+        var iframe = document.createElement('iframe');
+        iframe.src = NP.calendarBase + NP.calendarId + '?' + params.toString();
+        iframe.id = NP.calendarId + '_' + Date.now();
+        iframe.setAttribute('scrolling', 'no');
+        iframe.title = 'Book your appointment';
+        document.getElementById('calendar').appendChild(iframe);
+
+        var s = document.createElement('script');
+        s.src = NP.formEmbed;
+        document.getElementById('calendar').appendChild(s);
+
+        if (typeof fbq !== 'undefined') {
+            fbq('track', 'InitiateCheckout', { content_name: data.serviceName, content_category: data.category, value: data.price, currency: 'USD' });
+        }
+
+        window.addEventListener('message', function (event) {
+            if (event.data && event.data.type === 'ghl-calendar-booking-complete') {
+                window.location.href = '/thankyou';
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

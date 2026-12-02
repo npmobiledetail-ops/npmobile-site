@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /pricing
+Disallow: /booking
+Disallow: /thankyou
+
+Sitemap: https://npmobile.co/sitemap.xml

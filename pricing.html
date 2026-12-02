@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Detail Price | NP Mobile Detail</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#002d69">
+    <link rel="icon" type="image/webp" href="/images/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2283363535459414');
+    fbq('track', 'PageView');
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" aria-label="NP Mobile Detail home"><img src="/images/logo.webp" alt="NP Mobile Detail logo" width="56" height="56"></a>
+            <div class="header-cta"><a class="header-phone" href="tel:+19046647220">(904) 664-7220</a></div>
+        </div>
+    </header>
+
+    <main class="container container-sm text-center" style="padding-top:2rem;padding-bottom:3rem;">
+        <p class="step-label">Your Selection</p>
+        <div class="pricing-box">
+            <div class="text-center">
+                <h1 id="serviceTitle" style="font-size:clamp(26px,4vw,36px);margin-bottom:0.25rem;">Your Service</h1>
+                <p id="serviceSubtitle" class="muted" style="font-size:14px;margin-bottom:0.25rem;"></p>
+                <p id="vehicleLabel" class="muted" style="font-size:13px;margin-bottom:1.25rem;"></p>
+                <div class="big-price" id="servicePrice"></div>
+                <p style="margin-top:1rem;"><span class="badge">No deposit · Pay after service · 5.0★ on Google</span></p>
+            </div>
+            <hr style="border:none;border-top:1px solid rgba(0,45,105,0.1);margin:1.5rem 0;">
+            <div id="includes"></div>
+            <div class="text-center" style="margin-top:2rem;">
+                <a class="btn btn-gold cta-glow" href="/booking" id="reserveBtn">Book My Appointment</a>
+                <p class="muted" style="font-size:13px;margin-top:1rem;">Appointments at 7:00 AM or 10:00 AM · Mon–Thu &amp; Sat</p>
+            </div>
+        </div>
+        <p><a class="small-link" href="/#quiz-top">&larr; Change selection</a></p>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-name">NP Mobile Detail</p>
+        <p><a href="tel:+19046647220">(904) 664-7220</a> · <a href="mailto:npmobiledetail@gmail.com">npmobiledetail@gmail.com</a></p>
+        <p class="legal-links"><a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
+    </footer>
+
+    <script src="/js/services.js"></script>
+    <script>
+    (function () {
+        var data = npGetQuiz();
+        if (!data) { window.location.href = '/'; return; }
+        document.getElementById('serviceTitle').textContent = data.serviceName;
+        document.getElementById('serviceSubtitle').textContent = data.serviceSubtitle || '';
+        document.getElementById('vehicleLabel').textContent = data.vehicleSizeLabel;
+        document.getElementById('servicePrice').textContent = '$' + data.price;
+
+        var box = document.getElementById('includes');
+        (NP.details[data.serviceId] || []).forEach(function (section) {
+            var t = document.createElement('div');
+            t.className = 'includes-title';
+            t.textContent = section.title;
+            box.appendChild(t);
+            var ul = document.createElement('ul');
+            ul.className = 'check-list';
+            section.items.forEach(function (item) {
+                var li = document.createElement('li');
+                li.textContent = item;
+                ul.appendChild(li);
+            });
+            box.appendChild(ul);
+        });
+
+        if (typeof fbq !== 'undefined') {
+            fbq('track', 'ViewContent', { content_name: data.serviceName, content_category: data.category, value: data.price, currency: 'USD' });
+        }
+    })();
+    </script>
+</body>
+</html>
