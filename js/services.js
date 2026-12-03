@@ -95,7 +95,10 @@ var NP = {
     }
 };
 
-// Keep UTM params from ads so GHL knows where the booking came from
+// Where did this visitor come from? Saved so GHL knows the source of each booking.
+// - Ads: utm_* in the URL (always wins).
+// - Google/Bing/etc. organic search: no utm, search-engine referrer -> utm_medium=organic, utm_campaign=seo,
+//   utm_content = first page they landed on (e.g. /jacksonville-beach-mobile-detailing).
 (function () {
     try {
         var q = new URLSearchParams(window.location.search);
@@ -104,6 +107,19 @@ var NP = {
                 utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
                 utm_campaign: q.get('utm_campaign') || '', utm_term: q.get('utm_term') || '', utm_content: q.get('utm_content') || ''
             }));
+            return;
+        }
+        if (localStorage.getItem('npMobileUTM')) return;
+        var ref = document.referrer ? new URL(document.referrer).hostname : '';
+        var engines = { google: /(^|\.)google\./, bing: /(^|\.)bing\.com$/, yahoo: /(^|\.)yahoo\.com$/, duckduckgo: /(^|\.)duckduckgo\.com$/ };
+        for (var name in engines) {
+            if (engines[name].test(ref)) {
+                localStorage.setItem('npMobileUTM', JSON.stringify({
+                    utm_source: name, utm_medium: 'organic', utm_campaign: 'seo', utm_term: '',
+                    utm_content: window.location.pathname || '/'
+                }));
+                break;
+            }
         }
     } catch (e) {}
 })();

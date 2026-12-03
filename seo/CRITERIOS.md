@@ -20,6 +20,7 @@ Si falla, se corrige y se revisa una vez más. Si vuelve a fallar, NO se publica
 - Canonical a https://npmobile.co/<slug>, enlace a reservar (/#quiz-top).
 - Datos estructurados: AutoWash/LocalBusiness con el @id https://npmobile.co/#business, Service con areaServed, BreadcrumbList y FAQPage si hay preguntas.
 - Nada de páginas clonadas: cada zona necesita contenido propio (calles, tipo de vivienda, condiciones reales de esa zona). Si solo cambia el nombre de la zona, se rechaza.
+- Incluir `<script src="/js/services.js"></script>` antes de cerrar el body: así, si el cliente llega desde Google y reserva, GHL guarda utm_medium=organic, utm_campaign=seo y utm_content=<página> en el contacto.
 - Agregar la página a `sitemap.xml` y enlazarla desde la sección "Areas We Serve" de la portada.
 
 ## Calidad

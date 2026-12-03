@@ -98,6 +98,8 @@ def revisar(ruta):
         errores.append(f"Debe haber exactamente 1 H1 (hay {p.h1}).")
     if not p.canonical or not p.canonical.startswith("https://npmobile.co/"):
         errores.append("Falta canonical a https://npmobile.co/...")
+    if "/js/services.js" not in raw:
+        errores.append("Falta <script src=\"/js/services.js\"> (sin eso no se sabe si el cliente llegó por Google).")
     if not any("#quiz-top" in l or "/booking" in l for l in p.links):
         errores.append("Falta enlace para reservar (/#quiz-top).")
 
