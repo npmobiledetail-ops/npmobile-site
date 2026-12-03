@@ -102,6 +102,8 @@ p { font-size: 16px; margin-bottom: 1rem; }
 
 .areas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; max-width: 860px; margin: 0 auto; }
 .areas span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.95rem; font-size: 14px; font-weight: 600; }
+.areas a { background: #fff; border: 1px solid var(--gold); border-radius: 999px; padding: 0.45rem 0.95rem; font-size: 14px; font-weight: 600; color: var(--navy, #002d69); text-decoration: none; }
+.areas a:hover { background: var(--gold); color: #fff; }
 
 .faq { max-width: 800px; margin: 0 auto; display: grid; gap: 1rem; }
 .faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.4rem; }
