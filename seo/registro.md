@@ -3,6 +3,7 @@
 | Fecha | Página | Revisión automática | Revisión de criterio | Publicada |
 |---|---|---|---|---|
 | 2026-12-02 | /jacksonville-beach-mobile-detailing | APROBADA (909 palabras) | APROBADA: precios de services.js, solo 904, horario real, zonas dentro de 15 mi, sin reseñas ni años inventados, contenido propio de la zona (sal, arena, condos, calles reales) | Sí |
+| 2026-12-07 | /ponte-vedra-beach-mobile-detailing | APROBADA (1287 palabras) | APROBADA: precios de services.js (tabla de ceramic por tamaño 499/699/999), solo 904, horario real, zona dentro de 15 mi (empieza justo al sur de la línea de Duval; extremo sur → "escríbenos antes"), sin reseñas ni años inventados, contenido propio (comunidades con portón y acceso, HOA, golf/TPC Sawgrass, Ponte Vedra Blvd, guía para elegir servicio) | Sí |
 
 ## Clientes por SEO
 
